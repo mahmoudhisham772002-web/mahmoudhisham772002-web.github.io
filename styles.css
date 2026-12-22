@@ -427,3 +427,33 @@ html.js .reveal.in{opacity:1;transform:none}
 .panel-photo~.panel-block{text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .panel:has(.panel-photo) .panel-grid,.panel:has(.panel-photo) .panel-ring,.panel:has(.panel-photo) .panel-scan{display:none}
 @media(max-width:640px){.panel:has(.panel-photo) .panel-top{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:8px}.panel:has(.panel-photo) .panel-label,.panel:has(.panel-photo) .panel-live{font-size:9.5px;letter-spacing:.1em}}
+
+/* ---------- drawings gallery ---------- */
+.sec-head p a{color:var(--a1);text-decoration:none;border-bottom:1px solid rgba(46,230,197,.42);transition:border-color .25s,color .25s}
+.sec-head p a:hover{border-bottom-color:var(--a1)}
+.dwg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.dwg{margin:0;position:relative;border-radius:var(--r-lg);border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  transition:transform .35s,border-color .35s,box-shadow .35s}
+.dwg:hover{transform:translateY(-4px);border-color:rgba(46,230,197,.32);box-shadow:var(--shadow)}
+.dwg-shot{display:block;position:relative;line-height:0;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.dwg-shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;background:#fff;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.dwg:hover .dwg-shot img{transform:scale(1.015)}
+.dwg-shot::after{content:"Open full sheet";position:absolute;right:14px;bottom:14px;z-index:2;
+  font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#04120f;
+  background:linear-gradient(120deg,rgba(46,230,197,.96),rgba(124,140,255,.9));padding:7px 11px;border-radius:8px;
+  opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;box-shadow:0 10px 24px -12px rgba(0,0,0,.9)}
+.dwg:hover .dwg-shot::after,.dwg:focus-within .dwg-shot::after{opacity:1;transform:none}
+.dwg figcaption{padding:20px 22px 22px;display:grid;gap:8px}
+.dwg-num{font-size:11px;font-weight:800;letter-spacing:.16em;color:rgba(46,230,197,.8)}
+.dwg figcaption p{color:var(--ink);font-size:14.5px;line-height:1.55;max-width:46ch}
+.dwg-tag{color:var(--ink-3);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:880px){
+  .dwg-grid{grid-template-columns:1fr}
+  .dwg-shot img{aspect-ratio:auto}
+}
+@media (max-width:640px){
+  .dwg figcaption{padding:16px 18px 18px}
+  .dwg figcaption p{font-size:14px}
+}
