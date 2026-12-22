@@ -428,6 +428,24 @@ html.js .reveal.in{opacity:1;transform:none}
 .panel:has(.panel-photo) .panel-grid,.panel:has(.panel-photo) .panel-ring,.panel:has(.panel-photo) .panel-scan{display:none}
 @media(max-width:640px){.panel:has(.panel-photo) .panel-top{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:8px}.panel:has(.panel-photo) .panel-label,.panel:has(.panel-photo) .panel-live{font-size:9.5px;letter-spacing:.1em}}
 
+/* ---------- project drawing set ---------- */
+.proj-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;align-self:flex-start;
+  font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--a1);text-decoration:none;
+  padding:10px 16px;border-radius:999px;border:1px solid rgba(46,230,197,.34);background:rgba(46,230,197,.07);
+  transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.proj-link:hover{background:rgba(46,230,197,.14);border-color:rgba(46,230,197,.62);transform:translateY(-2px);
+  box-shadow:0 16px 34px -22px rgba(46,230,197,.75)}
+.proj-link span{transition:transform .25s}
+.proj-link:hover span{transform:translateY(2px)}
+
+.proj-dwg{position:relative;margin-top:46px;padding:32px 32px 36px;border-radius:var(--r-lg);
+  border:1px solid var(--line);overflow:hidden;scroll-margin-top:104px;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008))}
+.proj-dwg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--grad);opacity:.8}
+.proj-dwg-head{max-width:76ch;margin-bottom:26px}
+.proj-dwg-head h3{font-size:clamp(20px,2vw,25px);margin:10px 0 0;letter-spacing:-.02em}
+.proj-dwg-head p{margin-top:10px;color:var(--ink-2);font-size:15px;max-width:72ch}
+
 /* ---------- drawings gallery ---------- */
 .sec-head p a{color:var(--a1);text-decoration:none;border-bottom:1px solid rgba(46,230,197,.42);transition:border-color .25s,color .25s}
 .sec-head p a:hover{border-bottom-color:var(--a1)}
@@ -456,4 +474,9 @@ html.js .reveal.in{opacity:1;transform:none}
 @media (max-width:640px){
   .dwg figcaption{padding:16px 18px 18px}
   .dwg figcaption p{font-size:14px}
+}
+@media (max-width:640px){
+  .proj-dwg{margin-top:34px;padding:24px 18px 26px}
+  .proj-dwg-head{margin-bottom:20px}
+  .proj-link{width:100%;justify-content:center}
 }
